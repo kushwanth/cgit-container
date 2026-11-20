@@ -25,9 +25,6 @@ EOF
 RUN make -j"$(nproc)" NO_REGEX=NeedsStartEnd NO_GETTEXT=YesPlease \
     && make install DESTDIR=/build-output NO_REGEX=NeedsStartEnd NO_GETTEXT=YesPlease
 
-
-# ---
-
 FROM nginx:stable-alpine
 
 ARG CGIT_VERSION=1.3.1
