@@ -32,10 +32,17 @@ ENV CGIT_VERSION=${CGIT_VERSION}
 
 ENV CGIT_TITLE="CGit" \
     CGIT_DESC="The hyperfast web frontend for Git repositories" \
-    CGIT_WORKERS=1
+    CGIT_WORKERS=1 \
+    CGIT_SCAN_PATH="/srv/git" \
+    CGIT_MAX_REPO_COUNT=50 \
+    CGIT_ENABLE_HTTP_CLONE=1 \
+    CGIT_CLONE_URL="" \
+    GIT_HTTP_EXPORT_ALL=1 \
+    GIT_HTTP_TIMEOUT="300s" \
+    GIT_HTTP_MAX_BODY_SIZE=0
 
 RUN apk add --no-cache \
-    ca-certificates fcgiwrap git libzip lua5.4-libs openssl \
+    ca-certificates fcgiwrap git git-daemon libzip lua5.4-libs openssl \
     py3-docutils py3-markdown py3-pygments python3 \
     spawn-fcgi tzdata xz zlib \
     && rm -rf /var/cache/apk/* /tmp/*
@@ -50,10 +57,12 @@ COPY cgit/theme.css /usr/share/webapps/cgit/cgit-css/theme.css
 COPY cgit/head-include.html /usr/share/webapps/cgit/head-include.html
 COPY docker-entrypoint.sh /
 COPY nginx/nginx.conf /etc/nginx/nginx.conf
+COPY nginx/git-http.conf.tmpl /etc/nginx/git-http.conf.tmpl
 
 RUN chmod +x /docker-entrypoint.sh \
     && mkdir -p /var/cache/cgit /srv/git \
-    && chown -R nginx:nginx /var/cache/cgit /usr/share/webapps/cgit /tmp/cgitrc.tmpl /etc/nginx
+    && chown -R nginx:nginx /var/cache/cgit /usr/share/webapps/cgit /tmp/cgitrc.tmpl /etc/nginx \
+    && git config --system --add safe.directory '*'
 
 USER nginx
 

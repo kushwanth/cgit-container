@@ -62,6 +62,7 @@ jobs:
           docker run --rm "$IMG" nginx -v
           docker run --rm "$IMG" git --version
           docker run --rm "$IMG" test -x /usr/share/webapps/cgit/cgit.cgi
+          docker run --rm "$IMG" test -x /usr/libexec/git-core/git-http-backend
 
       - name: Push
         uses: docker/build-push-action@v7

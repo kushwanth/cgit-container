@@ -1,0 +1,14 @@
+location ~ ^/.+/(info/refs|git-upload-pack|git-receive-pack)$ {
+    client_max_body_size    $GIT_HTTP_MAX_BODY_SIZE;
+    fastcgi_buffering       off;
+    fastcgi_read_timeout    $GIT_HTTP_TIMEOUT;
+    send_timeout            60s;
+
+    include                 /etc/nginx/fastcgi_params;
+    fastcgi_param           SCRIPT_FILENAME     /usr/libexec/git-core/git-http-backend;
+    fastcgi_param           GIT_PROJECT_ROOT    $CGIT_SCAN_PATH;
+    $GIT_HTTP_EXPORT_PARAM
+    fastcgi_param           PATH_INFO           $uri;
+    fastcgi_param           QUERY_STRING        $args;
+    fastcgi_pass            unix:/tmp/fcgiwrap.sock;
+}
