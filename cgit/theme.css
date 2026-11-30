@@ -926,13 +926,23 @@ div#cgit div.content div.markdown-body pre code {
     padding: 0;
 }
 
-div#cgit div.content div.markdown-body table { border-collapse: collapse; }
+div#cgit div.content div.markdown-body table {
+    border-collapse: collapse;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+div#cgit div.content div.markdown-body table tr,
+div#cgit div.content div.markdown-body table tr:nth-child(2n) {
+    background-color: var(--bg-color);
+}
 
 div#cgit div.content div.markdown-body table td,
 div#cgit div.content div.markdown-body table th {
     border: var(--border-color) 1px solid;
     padding: var(--inner-pad);
     text-align: left;
+    color: var(--text-color);
 }
 
 div#cgit div.content div.markdown-body table th,
